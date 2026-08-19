@@ -8,8 +8,6 @@ describe("OrangeHRM Login", () => {
         loginPage.visit();
     });
 
-
-    // TC01
     it("TC01 - Login with valid credentials", () => {
 
         loginPage.enterUsername("Admin");
@@ -22,8 +20,6 @@ describe("OrangeHRM Login", () => {
             .should("be.visible");
     });
 
-
-    // TC02
     it("TC02 - Login with invalid password", () => {
 
         loginPage.enterUsername("Admin");
@@ -35,8 +31,6 @@ describe("OrangeHRM Login", () => {
             .and("contain", "Invalid credentials");
     });
 
-
-    // TC03
     it("TC03 - Login with invalid username", () => {
 
         loginPage.enterUsername("WrongUser");
@@ -48,8 +42,6 @@ describe("OrangeHRM Login", () => {
             .and("contain", "Invalid credentials");
     });
 
-
-    // TC04
     it("TC04 - Login with empty username and password", () => {
 
         loginPage.clickLogin();
@@ -63,8 +55,6 @@ describe("OrangeHRM Login", () => {
             .and("contain", "Required");
     });
 
-
-    // TC05
     it("TC05 - Logout successfully", () => {
 
         loginPage.enterUsername("Admin");
@@ -85,8 +75,6 @@ describe("OrangeHRM Login", () => {
             .should("be.visible");
     });
 
-
-    // TC06
     it("TC06 - Login with empty username", () => {
 
         loginPage.enterPassword("admin123");
@@ -99,8 +87,6 @@ describe("OrangeHRM Login", () => {
         cy.url().should("include", "/auth/login");
     });
 
-
-    // TC07
     it("TC07 - Login with empty password", () => {
 
         loginPage.enterUsername("Admin");
@@ -113,8 +99,6 @@ describe("OrangeHRM Login", () => {
         cy.url().should("include", "/auth/login");
     });
 
-
-    // TC08
     it("TC08 - Login with username containing spaces", () => {
 
         loginPage.enterUsername(" Admin ");
@@ -126,8 +110,6 @@ describe("OrangeHRM Login", () => {
             .and("contain", "Invalid credentials");
     });
 
-
-    // TC09
     it("TC09 - Verify login page elements", () => {
 
         loginPage.getUsernameField()
@@ -146,8 +128,6 @@ describe("OrangeHRM Login", () => {
             .should("be.visible");
     });
 
-
-    // TC10
     it("TC10 - Verify password field is masked", () => {
 
         loginPage.getPasswordField()
